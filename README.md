@@ -5,7 +5,12 @@
 **Morph** omogoča postopno spreminjanje oblike elementa, pri čemer sprememba poteka z animiranim prehodom in ne z nenadno zamenjavo oblike.  
 Ta tehnika se mi je zdela zanimiva predvsem za interaktivne grafične elemente, kot so kakšni gumbi in ikone, saj je tako lahko igra vizualno privlečnejša in bolj dinamična.  
 
-Možni scenariji uporabe:
+**Image Mask** omogoča omejevanje vidnosti slike glede na masko. S tem lahko določimo, kateri deli slike so vidni in kateri so skriti.  
+Ta primer sem si izbral, ker se mi je zdelo zanimivo implementirati nivo, katerega igralec mora razkriti sam.
+
+## Možni scenariji uporabe
+
+**Morph:**
 1. Ko lik skoči ali pristane na tleh, se njegova oblika gladko splošči (squash) in raztegne (stretch), ne da bi ta potreboval kosti.
 2. Namesto risanja več sličic se obraz lika ob pogovoru tekoče preoblikuje med zaprtimi usti, nasmehom, odprtimi usti, ...
 3. Ko igralec skoči na gumijasto podlago, se ta v sredini vdolbe in se ob odskoku elastično vrne v prvotno obliko.
@@ -15,10 +20,7 @@ Možni scenariji uporabe:
 7. Predmet v igri, ki ga je mogoče pobrati, ves čas rahlo utripa s spreminjanjem oblike.
 8. Ikona za pavzo se ob kliku gladko preoblikuje v trikotnik za nadaljevanje igre, gumbi pa se ob prehodu preoblikujejo.
 
-**Image Mask** omogoča omejevanje vidnosti slike glede na masko. S tem lahko določimo, kateri deli slike so vidni in kateri so skriti.  
-Ta primer sem si izbral, ker se mi je zdelo zanimivo implementirati nivo, katerega igralec mora razkriti sam.  
-
-Možni scenariji uporabe:
+**Image Mask:**
 1. Maska v obliki stožca, ki sledi smeri igralčevega pogleda ali miške in v temni sobi razkriva le tisto, kamor posveti.
 2. Ko igralec koplje skozi zemljo, se oblika maske sproti širi in odkriva spodnje plasti mape.
 3. Premikajoč se krog na zaslonu za raziskovalno steklo razkrije skrito plast slike, na primer skrivna vrata v steni.
@@ -39,6 +41,10 @@ Možni scenariji uporabe:
 
 ## Kratka obrazložitev kode
 
-**Morph:** ob ustvarjanju maske se najprej ustvari Pixmap velikosti zemljevida. Celoten Pixmap se zapolni s svetlo sivo barvo, zato je na začetku prekrit celoten zemljevid. Iz njega se nato ustvari tekstura, ki se uporablja za prikaz maske, pri čemer se nastavi linearno filtriranje za bolj gladek prikaz. Metoda update() prejme trenutni položaj ladje in preveri, ali se je ta premaknila dovolj daleč od zadnje posodobitve. Če se ni, se posodabljanje preskoči. Sicer se položaj ladje pretvori v koordinate slike, pri čemer se koordinate omejijo na območje zemljevida. Na mestu ladje se nato s prozorno barvo izriše krog z določenim polmerom, s čimer se odstrani maska in razkrije zemljevid pod njo. Spremenjeni Pixmap se prenese v teksturo, ki jo metoda render() izriše čez celoten zemljevid.  
+**Morph:** ob ustvarjanju maske se najprej ustvari Pixmap velikosti zemljevida. Celoten Pixmap se zapolni s svetlo sivo barvo, zato je na začetku prekrit celoten zemljevid. Iz njega se nato ustvari tekstura, ki se uporablja za prikaz maske, pri čemer se nastavi linearno filtriranje za bolj gladek prikaz.
 
-**Image Mask:** Ob koncu igre se prikažeta gumba Retry oziroma Next Level in Menu, ki uporabljata učinek Morph. Vsak gumb je sestavljen iz 40 oglišč, katerih položaji določajo njegovo obliko. Ob premiku miške nad gumb se njegova oblika začne postopoma spreminjati. Gumb Retry oziroma Next Level se iz zaobljenega pravokotnika spremeni v krog, gumb Menu pa v trikotnik. Sprememba se izvede z interpolacijo med začetnimi in končnimi položaji oglišč, pri čemer se za gladek prehod uporablja eksponentna interpolacija. Ko uporabnik miško umakne z gumba, se ta postopoma vrne v prvotno obliko.
+Metoda update() prejme trenutni položaj ladje in preveri, ali se je ta premaknila dovolj daleč od zadnje posodobitve. Če se ni, se posodabljanje preskoči. Sicer se položaj ladje pretvori v koordinate slike, pri čemer se koordinate omejijo na območje zemljevida. Na mestu ladje se nato s prozorno barvo izriše krog z določenim polmerom, s čimer se odstrani maska in razkrije zemljevid pod njo. Spremenjeni Pixmap se prenese v teksturo, ki jo metoda render() izriše čez celoten zemljevid.  
+
+**Image Mask:** Ob koncu igre se prikažeta gumba Retry oziroma Next Level in Menu, ki uporabljata učinek Morph. Vsak gumb je sestavljen iz 40 oglišč, katerih položaji določajo njegovo obliko. Ob premiku miške nad gumb se njegova oblika začne postopoma spreminjati. Gumb Retry oziroma Next Level se iz zaobljenega pravokotnika spremeni v krog, gumb Menu pa v trikotnik.
+
+Sprememba se izvede z interpolacijo med začetnimi in končnimi položaji oglišč, pri čemer se za gladek prehod uporablja eksponentna interpolacija. Ko uporabnik miško umakne z gumba, se ta postopoma vrne v prvotno obliko.
