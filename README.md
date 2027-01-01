@@ -32,5 +32,6 @@ Možni scenariji uporabe:
 
 **Morph:** v igri je več zaslonov, ki vsebujejo gumbe. Ob prehodu miške se njihova obroba spremeni v različne oblike, na primer krog na tipkah za nadaljevanje in puščica na tipkah, ki te vrnejo nazaj na začetek igre.  
 
-**Image Mask:** nivo igre vsebuje zemljevid, ki je prvotno prekrit z masko. Igralec nadzoruje ladjo, okoli katere je krožno območje, ki odstranjuje masko in tako počasi razkriva nivo.
+**Image Mask:** nivo igre vsebuje zemljevid, ki je prvotno prekrit z masko. Igralec nadzoruje ladjo, okoli katere je krožno območje, ki odstranjuje masko in tako počasi razkriva nivo.  
+
 ![Demonstracija Image Mask](screenshots/imageMask.gif)
