@@ -34,4 +34,4 @@ Možni scenariji uporabe:
 
 **Image Mask:** nivo igre vsebuje zemljevid, ki je prvotno prekrit z masko. Igralec nadzoruje ladjo, okoli katere je krožno območje, ki odstranjuje masko in tako počasi razkriva nivo.  
 
-![Demonstracija Image Mask](screenshots/imageMask.gif)
+![Demonstracija Image Mask](screenshots/imageMaskDemo.gif)
